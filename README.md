@@ -110,3 +110,7 @@ The app expects a backend running at `http://localhost:8080`.
 - Categories are fetched at load time.
 - Search is debounced (300ms).
 - Query string values are encoded with `encodeURIComponent` so spaces are `%20` (not `+`). 
+
+## Backend
+
+- Support as anonym as auth cases. In auth scenario added possibility to like emoji
