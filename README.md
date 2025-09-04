@@ -25,25 +25,6 @@ A React + TypeScript single-page application with Ant Design UI. It shows a welc
 - Spring
 - H2
 
-## Project Structure
-
-```
-frontend/
-├── public/
-│   └── index.html
-├── src/
-│   ├── components/
-│   │   ├── WelcomePage.tsx
-│   │   └── SearchPage.tsx
-│   ├── types/
-│   │   └── emoji.ts
-│   ├── index.tsx
-│   ├── App.tsx
-│   └── index.css
-├── package.json
-└── tsconfig.json
-```
-
 ## Backend API (expected)
 
 The app expects a backend running at `http://localhost:8080`.
