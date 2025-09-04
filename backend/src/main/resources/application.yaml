@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: emoji
+#  security:
+#    oauth2:
+#      client:
+#        registration:
+#          google:
+#            client-id: YOUR_CLIENT_ID
+#            client-secret: YOUR_CLIENT_SECRET
+#            scope: openid, profile, email
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+app:
+  integration:
+    emoji:
+      host: https://emojihub.yurace.pro
+
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: "*"
