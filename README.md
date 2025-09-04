@@ -81,19 +81,18 @@ The app expects a backend running at `http://localhost:8080`.
 
 ## Running the App
 
-1. Go to the frontend directory:
+1. Run gradle command
    ```bash
-   cd frontend
+   gradle build
    ```
-2. Install dependencies:
+2. Build image
    ```bash
-   npm install
+   docker build . -t emoji
    ```
-3. Start the development server:
+3. Run image
    ```bash
-   npm start
+   docker run -p 8080:8080 emoji
    ```
-4. Ensure the backend is available at `http://localhost:8080` with the endpoints listed above.
 
 ## Configuration
 
