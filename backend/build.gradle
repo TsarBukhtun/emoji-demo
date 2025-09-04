@@ -39,6 +39,16 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+tasks.register("copyFrontend", Copy) {
+	dependsOn(":frontend:build")
+	from(project(":frontend").file("build"))
+	into("$projectDir/src/main/resources/static")
+}
+
+processResources {
+	dependsOn("copyFrontend")
+}
+
 tasks.named('test') {
 	useJUnitPlatform()
 }

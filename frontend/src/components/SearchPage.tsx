@@ -23,7 +23,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onBackToWelcome }) => {
     const loadMeta = async () => {
       try {
         const [catRes] = await Promise.all([
-          fetch('http://localhost:8080/public/api/emojiCategories'),
+          fetch('/public/api/emojiCategories'),
         ]);
         const [catData] = await Promise.all([
           catRes.json(),
@@ -47,7 +47,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onBackToWelcome }) => {
         if (selectedCategory !== 'all') parts.push(`category=${encodeURIComponent(selectedCategory)}`);
         if (selectedGroup !== 'all') parts.push(`group=${encodeURIComponent(selectedGroup)}`);
         const qs = parts.length ? `?${parts.join('&')}` : '';
-        const url = `http://localhost:8080/public/api/search${qs}`;
+        const url = `/public/api/search${qs}`;
         const res = await fetch(url, { signal: controller.signal });
         if (!res.ok) throw new Error('Failed to fetch emojis');
         const data = (await res.json()) as Emoji[];
@@ -96,7 +96,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ onBackToWelcome }) => {
                 aria-label="Login"
                 onClick={async () => {
                   try {
-                    await fetch('http://localhost:8080/api/me', {
+                    await fetch('/api/me', {
                       method: 'GET',
                       redirect: 'manual' as RequestRedirect,
                     }).then(async res => {

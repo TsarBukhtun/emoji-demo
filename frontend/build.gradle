@@ -1,0 +1,23 @@
+plugins {
+    id "com.github.node-gradle.node" version "7.0.2"
+}
+
+tasks.named("npmInstall") {
+    args = ["--verbose"]
+}
+
+tasks.register("npmBuild", com.github.gradle.node.npm.task.NpmTask) {
+    args = ["run", "build"]
+    dependsOn(npmInstall)
+
+    inputs.dir("src")
+    inputs.dir("public")
+    inputs.file("package.json")
+    inputs.file("package-lock.json")
+    outputs.dir(layout.buildDirectory.dir("frontend"))
+}
+
+tasks.register("build") {
+    dependsOn("npmInstall")
+    dependsOn("npmBuild")
+}

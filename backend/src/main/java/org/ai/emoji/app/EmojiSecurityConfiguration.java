@@ -15,7 +15,7 @@ public class EmojiSecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/actuator/**", "/public/**").permitAll()  // allow actuator
+                        .requestMatchers("/", "/index.html", "/static/**", "/assets/**", "/*.js", "/*.css", "/actuator/**", "/public/**").permitAll()  // allow actuator
                         .anyRequest().authenticated()                 // protect the rest
                 )
                 .csrf(csrf -> csrf.disable())
